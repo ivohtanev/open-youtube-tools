@@ -1,6 +1,6 @@
 # Open YouTube Tools
 
-An open-source Chromium extension with a compact YouTube toolbar and modular video tools.
+An open-source Firefox and Chromium extension with a compact YouTube toolbar and modular video tools.
 
 ## Install and develop
 
@@ -11,7 +11,15 @@ npm ci
 npm run check
 ```
 
-Load `.output/chrome-mv3` as an unpacked extension in Brave, Chrome or Edge, then reload a YouTube watch page. Run `npm run dev` for development. See [local development](docs/guides/local-development.md).
+For Brave, Chrome or Edge, load `.output/chrome-mv3` as an unpacked extension, then reload a YouTube watch page. Run `npm run dev` for development.
+
+For desktop Firefox 140+, build and load the temporary extension:
+
+```sh
+npm run build:firefox
+```
+
+Open `about:debugging#/runtime/this-firefox`, choose **Load Temporary Add-on** and select `.output/firefox-mv3/manifest.json`. Temporary add-ons are removed when Firefox restarts. `npm run zip:firefox` creates `.output/open-youtube-tools-<version>-firefox.zip` for addons.mozilla.org and `.output/open-youtube-tools-<version>-sources.zip` for source review. See [local development](docs/guides/local-development.md).
 
 ## Available tools
 
@@ -55,7 +63,7 @@ Click tool icons to activate them; panels open on click. Speed has a collapsible
 
 ## Compatibility and validation
 
-Regular `www.youtube.com/watch` pages are supported by the adapters; home-page previews, Shorts and embeds are excluded. Ivo reported testing and accepting the existing features through PR #5 on 2026-10-21. This acceptance predates expand/shrink. Automated checks cover behavior and lifecycle; they do not establish compatibility with every YouTube experiment. See the [testing matrix](docs/testing.md) for recorded browser evidence and pending cases. There is no backend or telemetry.
+Regular `www.youtube.com/watch` pages are supported by the adapters; home-page previews, Shorts and embeds are excluded. Ivo reported testing and accepting the existing features through PR #5 on 2026-10-21. This acceptance predates expand/shrink. Firefox 140+ desktop is supported by the WXT Firefox build; headless Firefox 162.0 automated live checks are recorded in the [testing matrix](docs/testing.md), while manual desktop acceptance remains pending. Automated checks cover behavior and lifecycle; they do not establish compatibility with every YouTube experiment. There is no backend or telemetry, and the Firefox manifest declares `data_collection_permissions` as `none`.
 
 ## Architecture and contributing
 
@@ -70,7 +78,7 @@ src/
   toolbar/           # Composition, settings and shared Floating UI panels
 ```
 
-See [architecture](docs/architecture/overview.md), [stack decision](docs/architecture/decisions/0001-extension-stack.md), [documentation index](docs/README.md) and [adding a feature](docs/guides/adding-a-feature.md). Follow the [development workflow](docs/development-workflow.md) and run `npm run check` before review. Only Ivo may approve and merge pull requests.
+See [architecture](docs/architecture/overview.md), [stack decision](docs/architecture/decisions/0001-extension-stack.md), [Firefox packaging](docs/architecture/decisions/0003-firefox-packaging.md), [documentation index](docs/README.md) and [adding a feature](docs/guides/adding-a-feature.md). Follow the [development workflow](docs/development-workflow.md) and run `npm run check` before review. Only Ivo may approve and merge pull requests.
 
 ## Inspiration and license
 

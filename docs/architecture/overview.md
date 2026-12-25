@@ -2,9 +2,9 @@
 
 ## Implemented foundation
 
-Open YouTube Tools is a Manifest V3 extension for desktop Chromium browsers. The toolbar attaches to the video by default, offers viewport-bottom docking and provides modular controls on regular YouTube watch pages. All code runs locally; there is no backend, telemetry, remote code or account integration. Extension-local storage saves toolbar position and disabled functions. A small background worker uses the downloads permission to open Save As for screenshots; it accepts only validated PNG data URLs and safe filenames from YouTube content scripts.
+Open YouTube Tools is a Manifest V3 extension for desktop Chromium browsers and Firefox 140 and later. The toolbar attaches to the video by default, offers viewport-bottom docking and provides modular controls on regular YouTube watch pages. All code runs locally; there is no backend, telemetry, remote code or account integration. Extension-local storage saves toolbar position and disabled functions. A small background script uses the downloads permission to open Save As for screenshots; it accepts only validated PNG data URLs and safe filenames from YouTube content scripts. Firefox rejects `data:` URLs in the downloads API, so the Firefox background page converts the PNG to an extension-owned blob URL, waits for the download to complete and revokes it. See [the Firefox packaging decision](decisions/0003-firefox-packaging.md).
 
-Cinema uses an injected mounting capability (`MountCinema`) to manage a pointer-transparent SVG dimmer with clear windows over the player and toolbar, avoiding changes to YouTube stacking contexts. Screenshot receives an injected capture/save action; the YouTube adapter captures the frame, and the entry point sends it to the download worker. See [the local screenshot download decision](decisions/0002-screenshot-downloads.md).
+Cinema uses an injected mounting capability (`MountCinema`) to manage a pointer-transparent SVG dimmer with clear windows over the player and toolbar, avoiding changes to YouTube stacking contexts. Screenshot receives an injected capture/save action; the YouTube adapter captures the frame, and the entry point sends it to the download worker. See [the local screenshot download decision](decisions/0002-screenshot-downloads.md). The Firefox build is produced by WXT's Firefox target and adds `browser_specific_settings.gecko` only to the Firefox manifest.
 
 ```text
 src/
@@ -56,7 +56,7 @@ The port exposes capability, not the video element. Calls resolve the current vi
 
 Implemented: player/bottom docking, theater centering, fullscreen hosting and native-control visibility, persistent position, shared Floating UI panels, accessible native buttons, scroll/preset speed adjustment, route visibility, video replacement, isolated styles and disposal. See [toolbar architecture](../features/toolbar.md). The toolbar uses a labeled section, avoiding ARIA toolbar keyboard semantics that are not implemented.
 
-Not implemented: drag positioning, keyboard shortcuts, popup, custom speed presets, localization, Shorts/embed/mobile support or Firefox packaging. Expand/shrink supplies a viewport-fit page layout; its fullscreen, theater and experimental-layout interactions require live validation. Advertisements are not distinguished from content when they use the same video element.
+Not implemented: drag positioning, keyboard shortcuts, popup, custom speed presets, localization, Shorts/embed/mobile support or Firefox for Android. Expand/shrink supplies a viewport-fit page layout; its fullscreen, theater and experimental-layout interactions require live validation. Advertisements are not distinguished from content when they use the same video element.
 
 YouTube selectors and its navigation event are undocumented integration points. Synthetic DOM tests establish our behavior, not live YouTube compatibility. Verify the manual matrix before claiming support for a layout variant.
 

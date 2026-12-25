@@ -19,19 +19,24 @@ npm run check
 
 In Chrome, Edge or Brave, open the extensions management page, enable Developer mode, choose **Load unpacked**, and select `.output/chrome-mv3`. Open or reload a YouTube watch page. A compact toolbar should appear below the video by default. Its speed icon opens the speed panel on click; expand that panel to access decrease, current speed/reset and increase controls. Reload the extension and the YouTube tab after a new production build.
 
-`npm run zip` creates a distribution archive under `.output/`; it does not publish anything. Generated files and installed dependencies are ignored by Git.
+For Firefox 140+ desktop, run `npm run build:firefox`, open `about:debugging#/runtime/this-firefox`, choose **Load Temporary Add-on** and select `.output/firefox-mv3/manifest.json`. Reload the temporary add-on from `about:debugging` and reload the YouTube tab after a new build. Temporary add-ons disappear when Firefox restarts. The generated Firefox manifest contains `browser_specific_settings.gecko` with the extension ID `open-youtube-tools@ivohtanev.github.io`, `strict_min_version` 140.0 and `data_collection_permissions.required` set to `["none"]`. Omitting `gecko_android` keeps distribution desktop-only.
+
+`npm run zip` creates a Chromium distribution archive under `.output/`; `npm run zip:firefox` creates `.output/open-youtube-tools-<version>-firefox.zip` for addons.mozilla.org plus `.output/open-youtube-tools-<version>-sources.zip` for source review. Neither command publishes anything. Generated files and installed dependencies are ignored by Git.
 
 ## Commands
 
-| Command                | Purpose                                        |
-| ---------------------- | ---------------------------------------------- |
-| `npm run dev`          | Development browser and rebuilds               |
-| `npm run typecheck`    | Generate WXT types and check strict TypeScript |
-| `npm test`             | Run deterministic DOM behavior tests           |
-| `npm run format`       | Format repository files                        |
-| `npm run format:check` | Check formatting without changing files        |
-| `npm run build`        | Build Chromium Manifest V3 extension           |
-| `npm run check`        | All required automated checks                  |
+| Command                 | Purpose                                              |
+| ----------------------- | ---------------------------------------------------- |
+| `npm run dev`           | Development browser and rebuilds                     |
+| `npm run typecheck`     | Generate WXT types and check strict TypeScript       |
+| `npm test`              | Run deterministic DOM behavior tests                 |
+| `npm run format`        | Format repository files                              |
+| `npm run format:check`  | Check formatting without changing files              |
+| `npm run build`         | Build Chromium Manifest V3 extension                 |
+| `npm run build:firefox` | Build Firefox Manifest V3 extension                  |
+| `npm run zip`           | Package Chromium extension                           |
+| `npm run zip:firefox`   | Package Firefox extension and sources for AMO review |
+| `npm run check`         | All required automated checks                        |
 
 If the toolbar is absent, confirm the URL is a regular desktop `/watch` page, the video has loaded, and the extension is enabled. Inspect the tab console and extension errors. Unsupported selectors should be fixed in `src/platform/youtube`, not copied into a feature.
 

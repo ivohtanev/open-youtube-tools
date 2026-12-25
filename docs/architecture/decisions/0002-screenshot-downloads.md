@@ -15,3 +15,5 @@ Capture a PNG from the current YouTube video using a canvas at intrinsic media d
 ## Consequences
 
 The extension gains a small local worker and a visible downloads permission. There is no upload or screenshot history. Large frames temporarily allocate canvas and data URL memory. Canvas security restrictions and protected media can prevent capture. Dialog behavior still needs live Chromium validation.
+
+Firefox addendum (2026-12-25): Firefox rejects `data:` URLs in `downloads.download`; the Firefox build converts the PNG to a blob URL as recorded in [0003](0003-firefox-packaging.md).
