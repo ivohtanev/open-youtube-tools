@@ -6,7 +6,27 @@ Ivo reported testing the existing features in both the experimental A/B watch-pa
 
 ## Automated checks
 
-Run `npm run check`. TypeScript checks the contracts, Vitest/jsdom checks behavior and disposal, Prettier checks formatting, and WXT verifies extension packaging. CI runs the same command on Node 24. Tests use local fixtures and do not contact YouTube.
+Run `npm run check`. TypeScript checks the contracts, Vitest/jsdom checks behavior and disposal, Prettier checks formatting, and WXT verifies Chromium extension packaging. CI runs the same command on Node 24 and also runs `npm run build:firefox` to verify Firefox packaging. Tests use local fixtures and do not contact YouTube.
+
+## Firefox 162.0 — 2026-12-25 (live headless automation)
+
+Firefox 162.0 (snap) was driven with geckodriver 0.37.1 and Selenium 4.55.0 in headless mode on a live `https://www.youtube.com/watch?v=dQw4w9WgXcQ` page, using `.output/firefox-mv3` loaded as a temporary add-on. This is automated live-page evidence, not owner acceptance; the browser was headless, audio output was muted, and the desktop Save As flow was not exercised.
+
+Verified on the live page:
+
+- Content-script injection, shadow-root toolbar and fetched CSS (`rgb(39, 39, 39)`, 44px high, docked directly below the player) and the settings popover.
+- Playback speed wheel increments, expanded controls, increase and reset to 1×.
+- Equalizer panel with ten vertical sliders; enabling via a trusted click started Web Audio, cleared the busy state without an error status, accepted a +4 dB band edit and disabled cleanly. The video kept playing at readyState 4. Audible output was not evaluated.
+- Video filters panel; `brightness(120%)` was applied with `!important`, then reset all.
+- Expand/shrink: the player filled 1600×858 at (0, 56) in a 1600×914 viewport with no horizontal overflow; the toolbar stayed centered immediately below the player and was reachable after scrolling; shrink restored the native 1112px player width.
+- Cinema mask SVG with two clear windows; Escape exited and removed the mask.
+- Mini player after scrolling: the video entered the top layer via the Popover API (`popover="manual"`, `:popover-open`), video and overlay aligned at 400×225 at (12, 68) below the 56px masthead; overlay Play/Pause worked; scrolling back restored the original video position and removed the popover attribute.
+- Toolbar position switched to bottom, persisted across a reload through `browser.storage.local`, and was restored to player.
+- Screenshot downloads: Firefox rejected `downloads.download` with a `data:` URL (`Access denied for URL data:...`). A probe extension then downloaded 70-byte and about 7.1MB PNG blobs to completion through `browser.downloads` in Firefox. In headless mode `saveAs: true` rejects with `An unexpected error occurred`; with a display, the download request remains pending while the browser's native dialog is open. Desktop Save As acceptance is still manual.
+
+`web-ext lint` 10.10.0 on `.output/firefox-mv3` reported 0 errors and 7 warnings: six existing `UNSAFE_VAR_ASSIGNMENT` static `innerHTML` warnings and one `KEY_FIREFOX_ANDROID_UNSUPPORTED_BY_MIN_VERSION` warning because the manifest intentionally omits `gecko_android` (desktop-only) while declaring `data_collection_permissions` with `strict_min_version` 140.0 (Android lint minimum is 142).
+
+Pending manual Firefox desktop checks: real Save As dialog accept/cancel and resulting PNG dimensions, audible equalizer output, fullscreen and picture in picture, native speed menu synchronization, theater and experimental watch layouts, narrow viewports and keyboard focus, extension reload, and owner acceptance.
 
 ## Cinema and screenshot — 2026-10-21
 

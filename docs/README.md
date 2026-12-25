@@ -2,20 +2,21 @@
 
 Read this index before changing architecture or adding a feature.
 
-| Document                                                         | Purpose                                                  |
-| ---------------------------------------------------------------- | -------------------------------------------------------- |
-| [Architecture](architecture/overview.md)                         | Current boundaries, runtime, scope and planned evolution |
-| [Stack decision](architecture/decisions/0001-extension-stack.md) | Why this stack was selected and its tradeoffs            |
-| [Local development](guides/local-development.md)                 | Install, build, load and validate the extension          |
-| [Adding a feature](guides/adding-a-feature.md)                   | Implementation and documentation checklist               |
-| [Playback speed](features/playback-speed.md)                     | First feature's behavior, contracts and limitations      |
-| [Video filters](features/video-filters.md)                       | Saved picture adjustments, zoom and mirror               |
-| [Mini player](features/mini-player.md)                           | Scroll-triggered picture and saved playback setting      |
-| [Expand player](features/expand-player.md)                       | Viewport-fit picture and reversible full-width layout    |
-| [Cinema mode](features/cinema.md)                                | Page dimming with clear player and toolbar windows       |
-| [Screenshot](features/screenshot.md)                             | Native-resolution PNG frame capture and Save As          |
-| [Testing](testing.md)                                            | Automated coverage and manual compatibility matrix       |
-| [Development workflow](development-workflow.md)                  | Task isolation, branches and owner-only merge rules      |
+| Document                                                              | Purpose                                                           |
+| --------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| [Architecture](architecture/overview.md)                              | Current boundaries, runtime, scope and planned evolution          |
+| [Stack decision](architecture/decisions/0001-extension-stack.md)      | Why this stack was selected and its tradeoffs                     |
+| [Firefox packaging](architecture/decisions/0003-firefox-packaging.md) | Firefox build, AMO manifest settings and blob download adaptation |
+| [Local development](guides/local-development.md)                      | Install, build, load and validate the extension                   |
+| [Adding a feature](guides/adding-a-feature.md)                        | Implementation and documentation checklist                        |
+| [Playback speed](features/playback-speed.md)                          | First feature's behavior, contracts and limitations               |
+| [Video filters](features/video-filters.md)                            | Saved picture adjustments, zoom and mirror                        |
+| [Mini player](features/mini-player.md)                                | Scroll-triggered picture and saved playback setting               |
+| [Expand player](features/expand-player.md)                            | Viewport-fit picture and reversible full-width layout             |
+| [Cinema mode](features/cinema.md)                                     | Page dimming with clear player and toolbar windows                |
+| [Screenshot](features/screenshot.md)                                  | Native-resolution PNG frame capture and Save As                   |
+| [Testing](testing.md)                                                 | Automated coverage and manual compatibility matrix                |
+| [Development workflow](development-workflow.md)                       | Task isolation, branches and owner-only merge rules               |
 
 ## Research reports
 
